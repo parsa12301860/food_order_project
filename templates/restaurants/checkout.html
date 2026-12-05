@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Checkout</h3>
+
+                    <div class="mb-4 p-3 bg-light rounded border">
+                        <h5 class="mb-3 text-secondary">Order Summary</h5>
+                        <ul class="list-group mb-3">
+                            {% for item in cart.items.all %}
+                                <li class="list-group-item d-flex justify-content-between lh-sm">
+                                    <div>
+                                        <h6 class="my-0">{{ item.food.name }}</h6>
+                                        <small class="text-muted">Qty: {{ item.quantity }}</small>
+                                    </div>
+                                    <span class="text-muted">{{ item.subtotal }} Toman</span>
+                                </li>
+                            {% endfor %}
+                            <li class="list-group-item d-flex justify-content-between bg-success bg-opacity-10">
+                                <span class="text-success fw-bold">Total (Toman)</span>
+                                <strong class="text-success">{{ cart.total_price }}</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p class="text-center text-muted mb-4">Please enter your delivery details</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-success w-100 mt-3">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

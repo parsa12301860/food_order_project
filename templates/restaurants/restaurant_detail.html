@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 class="text-center mb-4 text-secondary">Menu of {{ restaurant.name }}</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <ul class="list-group shadow-sm">
+                {% for food in foods %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <h5 class="mb-1">{{ food.name }}</h5>
+                            <small class="text-muted">{{ food.description }}</small>
+                            <div class="mt-1 text-success fw-bold">{{ food.price }} Toman</div>
+                        </div>
+                       {% if user.role == 'customer' %}
+    <a href="{% url 'add_to_cart' food.id %}" class="btn btn-danger btn-sm">Add to Cart</a>
+{% else %}
+    <span class="badge bg-secondary">View Only</span>
+{% endif %}
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-center">No food available.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="text-secondary text-decoration-none">&larr; Back to Home</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 class="text-center mb-4 text-secondary">Active Restaurants</h2>
+
+    <div class="row">
+        {% for restaurant in restaurants %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-danger">{{ restaurant.name }}</h4>
+                        <p class="card-text text-muted">📍 {{ restaurant.address }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'restaurant_detail' restaurant.id %}" class="btn btn-danger w-100">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center">No restaurants found.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

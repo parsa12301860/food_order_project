@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-secondary">Owner Dashboard</h2>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">View Site</a>
+    </div>
+
+    {% if not restaurant %}
+        <div class="text-center p-5 bg-white rounded shadow-sm">
+            <h4 class="text-muted">You don't have a restaurant yet.</h4>
+            <p class="text-muted">Create your restaurant to start adding food items.</p>
+            <a href="{% url 'create_restaurant' %}" class="btn btn-danger mt-3">Create Restaurant</a>
+        </div>
+    {% else %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h4 class="card-title text-danger">{{ restaurant.name }}</h4>
+                <p class="card-text text-muted mb-1">📍 {{ restaurant.address }}</p>
+                <p class="card-text text-muted">📞 {{ restaurant.phone }}</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>Your Food Menu</h4>
+            <a href="{% url 'add_food' %}" class="btn btn-success">+ Add New Food</a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for food in foods %}
+                            <tr>
+                                <td>{{ food.name }}</td>
+                                <td class="text-success fw-bold">{{ food.price }} Toman</td>
+                                <td>
+                                    {% if food.is_available %}
+                                        <span class="badge bg-success">Available</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Unavailable</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{% url 'edit_food' food.id %}" class="btn btn-sm btn-primary">Edit</a>
+                                    <a href="{% url 'delete_food' food.id %}" class="btn btn-sm btn-danger">Delete</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center p-4">No food items yet. Add your first one!</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
